@@ -1,0 +1,40 @@
+{
+  "name": "hotkit-cli",
+  "version": "0.1.1",
+  "description": "Find, authorize and install Hotkit skill packs from your AI agent \u2014 CLI and stdio MCP server.",
+  "type": "module",
+  "bin": {
+    "hotkit": "bin.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "bin.mjs",
+    "lib",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "@napi-rs/keyring": "2.1.2"
+  },
+  "license": "MIT",
+  "homepage": "https://hotkit.dev",
+  "author": "Hotkit",
+  "keywords": [
+    "hotkit",
+    "skills",
+    "agent-skills",
+    "mcp",
+    "claude-code",
+    "codex",
+    "cursor",
+    "openclaw",
+    "cli",
+    "skill-installer"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hotkit-dev/hotkit-cli.git"
+  }
+}
