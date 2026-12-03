@@ -67,3 +67,33 @@ Default service: `https://hotkit.dev`. Override with `HOTKIT_URL` or `--base-url
 ## License
 
 MIT
+
+## Studio
+
+The same MCP server also edits Studio drafts using your existing `connect_account` authorization. Existing connections automatically work; free packs also require login. Restart your AI after installing an updated CLI to discover the seven Studio tools.
+
+| Tool | Use |
+|---|---|
+| `studio_list_packs` | Find editable packs and access, optionally `tool` or `mine` |
+| `studio_get_fields` | Read localized fields and limits, including unpurchased packs |
+| `studio_read_draft` | Read latest content by `slug` or `draftId` |
+| `studio_write_draft` | Apply field changes, add/remove/reorder pages, save with revision checks |
+| `studio_get_link` | Return a `preview` or `edit` link |
+| `studio_export` | Return a browser export link: Deck PPTX/PDF/PNG/JPG; Still PNG/JPG |
+| `studio_list_drafts` | List your drafts, optionally by `slug` |
+
+For example, ask your AI: “Use Investor Pitch 10, replace the company name with Acme, and give me a PPTX export link.” The AI should inspect fields, read the current draft, write changes, then call `studio_export`. **The AI must give you that URL to click in a browser already signed in to the same Hotkit account.** The browser creates and downloads the file; generating a link does not use quota. Actual exports keep the existing daily quota rules.
+
+`studio_write_draft` accepts exactly one locator (`slug` or `draftId`) and either `changes` or complete `content`. Changes examples:
+
+```json
+{"slug":"investor-pitch-10","changes":[{"op":"set","path":"deck.title","value":"Acme"},{"op":"set","path":"slides[0].text1","value":"Acme"}]}
+```
+
+Operations: `set`/`remove` at an existing field path; `insert` with array `path`, `index`, `value`; `move` with array `path`, `from`, `to`. Page counts/types still obey the pack schema. Complete `content` requires `baseRevision` from the preceding read. Each write reads latest content first, preserves untouched fields, and sends the complete draft with its current revision. A conflict is retried once only if the changed fields have not changed remotely; overlapping changes are returned for AI/user resolution. Validation errors return the server's `422 problems` intact for the AI to fix.
+
+Phase 1 does not edit image fields or upload `_studioAssets`. Keep example images unchanged; replace images in the browser, where they remain local. AI and browser edit the same server draft when opened with `?draft=`; drafts unused for 90 days expire. Opening Studio directly continues using browser storage.
+
+On `401`, use `connect_account`. On `403`, show **both** the single-pack and membership purchase links; the AI never pays. On `409 EDITOR_COMING_SOON`, show the preview link. Studio edits predefined fields; use `install_skill` when you need custom layouts or source changes.
+
+Related tests: `node --test tests/studio.test.mjs`.
