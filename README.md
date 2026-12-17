@@ -18,13 +18,21 @@ Requires Node.js 22 or newer.
 ```bash
 npx hotkit-cli@latest search "launch video"
 npx hotkit-cli@latest info <slug>
-npx hotkit-cli@latest login            # opens a browser approval page
+npx hotkit-cli@latest login            # for paid packs, opens a browser approval page
 npx hotkit-cli@latest install <slug> --agent claude-code
 ```
 
 Commands: `login`, `status`, `logout`, `search <query>`, `info <slug>`, `install <slug> [--agent <name> | --target <dir>] [--force]`, `mcp`.
 
-Search and info work without an account. Installing requires signing in; free packs need an account, paid packs need a purchase or membership. The CLI never buys anything — it shows the upgrade link and you retry after purchase.
+### Free packs, no account
+
+Search, inspect and install free packs without signing in. Replace `<free-slug>` with the slug of a pack that shows `"free": true` in `info`.
+
+```bash
+npx hotkit-cli install <free-slug>
+```
+
+If you’re already signed in, installs use your account. Paid packs require sign-in and a Pro membership. The CLI shows an upgrade link if needed and never buys anything.
 
 ### Install locations
 
@@ -70,12 +78,12 @@ MIT
 
 ## Studio
 
-The same MCP server also edits Studio drafts using your existing `connect_account` authorization. Existing connections automatically work; free packs also require login. Restart your AI after installing an updated CLI to discover the seven Studio tools.
+The same MCP server also edits Studio drafts using your existing `connect_account` authorization. Existing connections work automatically. Studio requires sign-in even for free packs. Restart your AI after installing an updated CLI to discover the seven Studio tools.
 
 | Tool | Use |
 |---|---|
 | `studio_list_packs` | Find editable packs and access, optionally `tool` or `mine` |
-| `studio_get_fields` | Read localized fields and limits, including unpurchased packs |
+| `studio_get_fields` | Read localized fields and limits, including packs outside your plan |
 | `studio_read_draft` | Read latest content by `slug` or `draftId` |
 | `studio_write_draft` | Apply field changes, add/remove/reorder pages, save with revision checks |
 | `studio_get_link` | Return a `preview` or `edit` link |
@@ -94,6 +102,6 @@ Operations: `set`/`remove` at an existing field path; `insert` with array `path`
 
 Phase 1 does not edit image fields or upload `_studioAssets`. Keep example images unchanged; replace images in the browser, where they remain local. AI and browser edit the same server draft when opened with `?draft=`; drafts unused for 90 days expire. Opening Studio directly continues using browser storage.
 
-On `401`, use `connect_account`. On `403`, show **both** the single-pack and membership purchase links; the AI never pays. On `409 EDITOR_COMING_SOON`, show the preview link. Studio edits predefined fields; use `install_skill` when you need custom layouts or source changes.
+On `401`, use `connect_account`. On `403`, show the Pro membership link. The AI never pays. On `409 EDITOR_COMING_SOON`, show the preview link. Studio edits predefined fields; use `install_skill` when you need custom layouts or source changes.
 
 Related tests: `node --test tests/studio.test.mjs`.

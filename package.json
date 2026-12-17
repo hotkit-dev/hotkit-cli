@@ -1,6 +1,6 @@
 {
   "name": "hotkit-cli",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Find, authorize and install Hotkit skill packs from your AI agent — CLI and stdio MCP server.",
   "type": "module",
   "bin": {
@@ -8,6 +8,9 @@
   },
   "engines": {
     "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test"
   },
   "files": [
     "bin.mjs",
